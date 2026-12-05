@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KRUNCHBIGMOUTHS — Hyper-Drip Burger Syndicate // 4K 3D Experience</title>
+  <meta name="description" content="Dry-aged 44 Farms Texas beef smashed paper-thin on 475°F cast iron with lacy caramelized edges. 4K real-time Three.js 3D burger, interactive CCTV streams, and Gen Z pop culture culinary drops.">
+  
+  <link rel="icon" type="image/jpeg" href="assets/krunch_logo.jpg">
+
+  <!-- Preconnect Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Procedural Micro-Noise Grain Overlay -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- Topmost Telemetry Ribbon -->
+  <div class="top-telemetry-ribbon" aria-label="Kitchen telemetry">
+    <div class="container telemetry-flex">
+      <div class="status-pill-live">
+        <span class="pulse-dot"></span>
+        <span>EAST AUSTIN ATELIER // GRIDDLE BAY LIVE</span>
+      </div>
+      <div>
+        GRIDDLE: <strong class="tabular-nums" id="telemetryTemp">476°F SEAR</strong>
+      </div>
+      <div>
+        BEEF: <strong>44 FARMS 40-DAY DRY AGED</strong>
+      </div>
+      <div>
+        ONLINE QUEUE: <strong class="tabular-nums" id="telemetryQueue">3 ORDERS</strong> (EST: ~12M)
+      </div>
+    </div>
+  </div>
+
+  <!-- Site Navigation Header -->
+  <header class="site-header">
+    <div class="container nav-flex">
+      
+      <!-- Brand Logo -->
+      <a href="#hero" class="brand-group">
+        <img src="assets/krunch_logo.jpg" alt="KRUNCHBIGMOUTHS Logo" class="brand-logo-img">
+        <div class="brand-titles">
+          <div class="brand-name">KRUNCH<span>BIGMOUTHS</span></div>
+          <div class="brand-sub">HYPER-DRIP BURGER SYNDICATE // 4K 3D</div>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <ul class="nav-links">
+        <li><a href="#hero">3D BURGER</a></li>
+        <li><a href="#sourcing">6-LAYER ANATOMY</a></li>
+        <li><a href="#video-wall">CCTV STREAMS</a></li>
+        <li><a href="#menu">POP DROPS</a></li>
+      </ul>
+
+      <!-- Actions -->
+      <div class="header-actions">
+        <button id="btnToggleSfx" class="btn-sfx-toggle" title="Toggle Procedural Audio">
+          <span>🔊</span><span class="btn-text-desktop"> SFX: <span id="sfxStatus">ON</span></span>
+        </button>
+
+        <button id="btnRadioToggle" class="btn-sfx-toggle" title="Cyberpunk Lo-Fi Griddle Radio" style="border-color: rgba(163, 230, 53, 0.4); color: #a3e635;">
+          <span>📻</span><span class="btn-text-desktop"> RADIO: <span id="radioStatus">OFF</span></span>
+        </button>
+
+        <button id="btnOpenDrawer" class="btn-bag-drawer">
+          <span class="btn-text-desktop">BITE </span><span>BAG</span>
+          <span id="bagCounter" class="bag-counter-pill tabular-nums">0</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+    
+    <!-- =======================================================================
+         HERO SECTION WITH 4K SMOOTH-SCROLL ROTATING 3D BURGER
+         ======================================================================= -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        
+        <!-- Left: Hero Copy & Actions -->
+        <div>
+          <div class="hero-eyebrow">
+            <span class="status-dot"></span>
+            <span class="eyebrow-text">AUSTIN NIGHT HUB // 475°F CAST-IRON FLAT-TOP // DRY-AGED PROTOCOL</span>
+          </div>
+
+          <h1 class="hero-title">
+            CHOMP THE <br>
+            <span class="highlight">IMPOSSIBLE.</span>
+          </h1>
+
+          <p class="hero-desc">
+            40-day dry-aged 44 Farms Texas beef smashed paper-thin on 475°F cast iron for lacy caramelized edges. Loaded with crisp cucumbers, juicy heirloom tomatoes, molten cheddar, and buttered potato buns.
+          </p>
+
+          <div class="hero-specs-strip">
+            <div class="spec-item">
+              <span class="spec-label">CUT</span>
+              <span class="spec-val">44 Farms Angus Chuck &amp; Brisket</span>
+            </div>
+            <div class="spec-divider">/</div>
+            <div class="spec-item">
+              <span class="spec-label">CRUNCH</span>
+              <span class="spec-val">Crinkle 24h Dill Pickles</span>
+            </div>
+            <div class="spec-divider">/</div>
+            <div class="spec-item">
+              <span class="spec-label">GRIDDLE</span>
+              <span class="spec-val">475°F Lacy Skirts</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button id="btnHeroChomp" class="btn-reactive-primary">
+              CHOMP CYBER-SMASH ($14.50)
+            </button>
+            <button id="btnHeroExplode" class="btn-reactive-secondary">
+              EXPLODE 3D LAYERS
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: 4K Three.js Smooth-Scroll 3D Burger Canvas -->
+        <div>
+          <div class="canvas-3d-wrap">
+            <div class="canvas-badge-telemetry">
+              <span class="pulse-dot" style="background: #f59e0b;"></span>
+              <span>4K THREE.JS STAGE // PERSISTENT PBR</span>
+            </div>
+
+            <!-- Three.js Canvas Container -->
+            <div id="burger3dContainer"></div>
+
+            <!-- Real-time 3D Telemetry Readout -->
+            <div id="burgerLiveTelemetry" class="canvas-bottom-telemetry" aria-live="polite">
+              <span>WEIGHT: <strong id="telemetryWeight" class="tabular-nums" style="color: #f59e0b;">7.0 OZ</strong></span>
+              <span>•</span>
+              <span>CALORIES: <strong id="telemetryCalories" class="tabular-nums" style="color: #a3e635;">840 KCAL</strong></span>
+              <span>•</span>
+              <span>CRUNCH: <strong id="telemetryCrunch" class="tabular-nums" style="color: #fff;">9.8/10</strong></span>
+            </div>
+
+            <!-- Floating Controls -->
+            <div class="canvas-controls-bar">
+              <button id="btnExplode3D" class="ctrl-btn" title="Explode Layers">EXPLODE</button>
+              <button id="btnSpin3D" class="ctrl-btn active" title="Toggle Auto-Spin">ROTATE</button>
+              <button id="btnSteam3D" class="ctrl-btn active" title="Toggle Griddle Steam">SIZZLE</button>
+              <button id="btnExtraPatty3D" class="ctrl-btn" title="Add 3.5oz Smash Patty">+ PATTY</button>
+              <button id="btnExtraCheese3D" class="ctrl-btn" title="Add Molten Cheddar">+ CHEDDAR</button>
+              <button id="btnSpicyDrip3D" class="ctrl-btn" title="Add Habanero Drip">🌶️ DRIP</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- High-Voltage Infinite Pop Marquee Banner -->
+    <div class="pop-marquee-banner" aria-hidden="true">
+      <div class="pop-marquee-track">
+        <span class="marquee-item text-amber">KRUNCHBIGMOUTHS</span> ✦ 
+        <span class="marquee-item text-cream">475°F FLAT-TOP SEAR</span> ✦ 
+        <span class="marquee-item text-lime">40-DAY DRY AGED TEXAS BEEF</span> ✦ 
+        <span class="marquee-item text-cream">CRISP DILL CUCUMBERS</span> ✦ 
+        <span class="marquee-item text-amber">DOUBLE SMASHED PATTY</span> ✦ 
+        <span class="marquee-item text-red">HOT HABANERO DRIP</span> ✦ 
+        <span class="marquee-item text-lime">TALLOW TWICE-CRISP</span> ✦ 
+        <span class="marquee-item text-amber">CHOMP THE IMPOSSIBLE</span> ✦ 
+        <span class="marquee-item text-amber">KRUNCHBIGMOUTHS</span> ✦ 
+        <span class="marquee-item text-cream">475°F FLAT-TOP SEAR</span> ✦ 
+        <span class="marquee-item text-lime">40-DAY DRY AGED TEXAS BEEF</span> ✦ 
+        <span class="marquee-item text-cream">CRISP DILL CUCUMBERS</span> ✦ 
+        <span class="marquee-item text-amber">DOUBLE SMASHED PATTY</span> ✦ 
+        <span class="marquee-item text-red">HOT HABANERO DRIP</span> ✦ 
+        <span class="marquee-item text-lime">TALLOW TWICE-CRISP</span> ✦ 
+        <span class="marquee-item text-amber">CHOMP THE IMPOSSIBLE</span> ✦
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         ANATOMY OF A KRUNCH BURGER (6-Layer Dissection)
+         ======================================================================= -->
+    <section id="sourcing" class="menu-section anatomy-section">
+      <div class="container">
+        <div class="section-header" style="text-align: center; max-width: 680px; margin: 0 auto 48px auto;">
+          <div class="section-eyebrow">
+            <span class="status-dot"></span>
+            <span>BURGER ANATOMY // 6-LAYER STRUCTURAL DISSECTION</span>
+          </div>
+          <h2 class="section-heading">DISSECTING THE <span style="color: #f59e0b;">BIG MOUTH</span></h2>
+          <p style="color: #a1a1aa; font-size: 15px; margin-top: 10px;">
+            Six distinct layers engineered for maximum crunch, lipid coverage, and zero soggy collapse.
+          </p>
+        </div>
+
+        <div class="anatomy-pop-grid">
+          
+          <div class="anatomy-pop-card layer-amber">
+            <div class="anatomy-badge-num">01</div>
+            <div class="anatomy-content">
+              <div class="anatomy-sub-tag">120+ TOASTED SESAME SEEDS</div>
+              <h3 class="anatomy-title">TOP BRIOCHE CROWN</h3>
+              <p class="anatomy-desc">Hokkaido milk brioche dough brushed with clarified butter and studded with unhulled toasted sesame seeds.</p>
+            </div>
+            <div class="pop-chip-strip">
+              <span class="pop-mini-chip">CLARIFIED BUTTER</span>
+              <span class="pop-mini-chip">GOLDEN SEAR</span>
+            </div>
+          </div>
+
+          <div class="anatomy-pop-card layer-lime">
+            <div class="anatomy-badge-num">02</div>
+            <div class="anatomy-content">
+              <div class="anatomy-sub-tag">CRINKLE-CUT 24H BRINE</div>
+              <h3 class="anatomy-title">CRISP CUCUMBER SLICES</h3>
+              <p class="anatomy-desc">Flash-marinated in dill flower brine, yellow mustard seed, and cracked black pepper for maximum high-frequency crunch.</p>
+            </div>
+            <div class="pop-chip-strip">
+              <span class="pop-mini-chip">DILL FLOWER</span>
+              <span class="pop-mini-chip">SNAP TEXTURE</span>
+            </div>
+          </div>
+
+          <div class="anatomy-pop-card layer-crimson">
+            <div class="anatomy-badge-num">03</div>
+            <div class="anatomy-content">
+              <div class="anatomy-sub-tag">HEIRLOOM ACID-SUGAR BALANCE</div>
+              <h3 class="anatomy-title">VINE-RIPE TOMATO</h3>
+              <p class="anatomy-desc">Thick hand-sliced beefsteak tomatoes picked at peak ripeness for high-specular juicy contrast.</p>
+            </div>
+            <div class="pop-chip-strip">
+              <span class="pop-mini-chip">HAND-SLICED</span>
+              <span class="pop-mini-chip">PEAK JUICY</span>
+            </div>
+          </div>
+
+          <div class="anatomy-pop-card layer-yellow">
+            <div class="anatomy-badge-num">04</div>
+            <div class="anatomy-content">
+              <div class="anatomy-sub-tag">DROOPING CLOCHE CASCADE</div>
+              <h3 class="anatomy-title">MOLTEN AMERICAN CHEDDAR</h3>
+              <p class="anatomy-desc">Wisconsin sharp white and aged cheddar melted over the hot patty under domed steam cloches.</p>
+            </div>
+            <div class="pop-chip-strip">
+              <span class="pop-mini-chip">DOMED STEAM</span>
+              <span class="pop-mini-chip">LIPID LOCK</span>
+            </div>
+          </div>
+
+          <div class="anatomy-pop-card layer-beef">
+            <div class="anatomy-badge-num">05</div>
+            <div class="anatomy-content">
+              <div class="anatomy-sub-tag">40-DAY DRY-AGED CHUCK & BRISKET</div>
+              <h3 class="anatomy-title">44 FARMS SMASH PATTY</h3>
+              <p class="anatomy-desc">Pressed with 25kg steel irons onto 475°F seasoned cast iron to build ultra-crisp caramelized Maillard skirts.</p>
+            </div>
+            <div class="pop-chip-strip">
+              <span class="pop-mini-chip">25KG STEEL PRESS</span>
+              <span class="pop-mini-chip">LACY CRUST</span>
+            </div>
+          </div>
+
+          <div class="anatomy-pop-card layer-tallow">
+            <div class="anatomy-badge-num">06</div>
+            <div class="anatomy-content">
+              <div class="anatomy-sub-tag">TALLOW-SEARED FOUNDATION</div>
+              <h3 class="anatomy-title">TOASTED POTATO HEEL</h3>
+              <p class="anatomy-desc">Dense, resilient potato roll heel seared in pure beef tallow to lock in juices and prevent structural collapse.</p>
+            </div>
+            <div class="pop-chip-strip">
+              <span class="pop-mini-chip">SMOKED TALLOW</span>
+              <span class="pop-mini-chip">ZERO COLLAPSE</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         CCTV VIDEO WALL (Sizzle Stream & Channel Switcher)
+         ======================================================================= -->
+    <section id="video-wall" class="video-section">
+      <div class="container">
+        
+        <div class="section-header">
+          <div class="section-tag">
+            <span class="pulse-dot" style="background: #ef4444;"></span>
+            <span>LIVE KITCHEN BROADCAST // CCTV STREAM</span>
+          </div>
+          <h2 class="section-heading">WATCH THE <span style="color: #f59e0b;">KRUNCH</span> GO DOWN</h2>
+          <p style="color: #a1a1aa; font-size: 14px; margin-top: 6px;">
+            Zero stock footage. Live 120 FPS camera telemetry from our flat-top cast iron stations in Austin.
+          </p>
+        </div>
+
+        <div class="video-bento">
+          
+          <!-- Primary Screen -->
+          <div class="video-screen-card">
+            <div class="video-screen-feed">
+              <img id="cctvMainPoster" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1400&q=85" alt="CCTV Stream" class="video-feed-img">
+              <canvas id="sizzleCanvas" class="video-sizzle-canvas"></canvas>
+
+              <div style="position: absolute; top: 16px; left: 16px; display: flex; gap: 8px; z-index: 10;">
+                <span style="background: #ef4444; color: #fff; font-family: var(--font-mono); font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 4px;">
+                  REC ● 4K 120FPS
+                </span>
+                <span id="cctvBadgeChannel" style="background: rgba(0,0,0,0.8); color: #f59e0b; font-family: var(--font-mono); font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 4px; border: 1px solid rgba(245,158,11,0.3);">
+                  GRILL-CAM #01
+                </span>
+              </div>
+            </div>
+
+            <div class="video-screen-info">
+              <div>
+                <h3 id="cctvTitle" style="font-size: 18px; font-weight: 900;">475°F NIGHT CITY MAILLARD SEAR</h3>
+                <p id="cctvDesc" style="color: #a1a1aa; font-size: 12px; margin-top: 4px;">40-day dry-aged 44 Farms chuck & brisket pressed with 25kg steel irons for lacy crispy skirt edges.</p>
+              </div>
+              <button id="btnSizzleSfx" class="btn-sfx-toggle" style="background: #f59e0b; color: #000; font-weight: 900; border: none;">
+                SIZZLE SFX
+              </button>
+            </div>
+          </div>
+
+          <!-- Channel Selection Rail -->
+          <div class="channel-list">
+            <div style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; color: #a1a1aa; letter-spacing: 0.1em; margin-bottom: 4px;">
+              CHANNELS ON FLAT-TOP
+            </div>
+
+            <button class="channel-btn active" data-channel="0">
+              <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=200&q=80" alt="Channel 1" class="channel-thumb">
+              <div>
+                <div style="font-family: var(--font-mono); font-size: 10px; color: #f59e0b; font-weight: 700;">GRILL-CAM #01</div>
+                <div style="font-size: 13px; font-weight: 800; margin-top: 2px;">Night City Maillard Sear</div>
+              </div>
+            </button>
+
+            <button class="channel-btn" data-channel="1">
+              <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=200&q=80" alt="Channel 2" class="channel-thumb">
+              <div>
+                <div style="font-family: var(--font-mono); font-size: 10px; color: #f59e0b; font-weight: 700;">MACRO LENS #04</div>
+                <div style="font-size: 13px; font-weight: 800; margin-top: 2px;">Double Cheddar Cascade</div>
+              </div>
+            </button>
+
+            <button class="channel-btn" data-channel="2">
+              <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=200&q=80" alt="Channel 3" class="channel-thumb">
+              <div>
+                <div style="font-family: var(--font-mono); font-size: 10px; color: #f59e0b; font-weight: 700;">BKLYN STREET #09</div>
+                <div style="font-size: 13px; font-weight: 800; margin-top: 2px;">Spider-Verse Bodega Cut</div>
+              </div>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         POP CATERING MENU (Dishes Inspired by Games, Movies, Shows)
+         ======================================================================= -->
+    <section id="menu" class="menu-section">
+      <div class="container">
+        
+        <div class="section-header" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px;">
+          <div>
+            <div class="section-tag" style="color: #f59e0b;">
+              ⚡ THE DAILY CHOMP DISPATCH // EDITION 4.0
+            </div>
+            <h2 class="section-heading">FEED YOUR <span style="color: #f59e0b;">BIG MOUTH</span></h2>
+            <p style="color: #a1a1aa; font-size: 14px; margin-top: 6px;">
+              Crafted with 44 Farms pasture-raised Texas beef, twice-fried tallow crisps, and whole Jersey custard.
+            </p>
+          </div>
+
+          <div class="menu-filters">
+            <button class="filter-btn active" data-cat="all">FULL MENU</button>
+            <button class="filter-btn" data-cat="burgers">BURGERS</button>
+            <button class="filter-btn" data-cat="shakes">SHAKES</button>
+            <button class="filter-btn" data-cat="sides">SIDES</button>
+          </div>
+        </div>
+
+        <div id="menuCardsGrid" class="menu-cards-grid">
+          <!-- Populated dynamically via app.js -->
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- High-Energy Pop Syndicate Footer -->
+  <footer class="pop-site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-name">KRUNCH<span>BIGMOUTHS</span></div>
+        <p class="footer-desc">
+          475°F flat-top cast iron smash syndicate. 40-day dry-aged 44 Farms Texas beef, tallow-fried russets, and pop culture culinary drops. Zero compromise.
+        </p>
+        <div class="footer-stamps">
+          <span class="footer-stamp">EAST AUSTIN, TX</span>
+          <span class="footer-stamp">11AM — 2AM DAILY</span>
+          <span class="footer-stamp">100% DRY AGED</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-heading">SYNDICATE DROPS</div>
+        <ul class="footer-links">
+          <li><a href="#hero">The Cyber-Smash 2077</a></li>
+          <li><a href="#hero">Spider-Bite Bodega</a></li>
+          <li><a href="#hero">Arcane Hextech Triple</a></li>
+          <li><a href="#hero">Bikini Bottom Formula</a></li>
+          <li><a href="#hero">Neon Dragonfruit Shake</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-heading">GRIDDLE PROTOCOL</div>
+        <div class="footer-info-block">
+          <div>CAST IRON: <strong>475°F CONSTANT</strong></div>
+          <div>BEEF: <strong>44 FARMS 100% ANGUS</strong></div>
+          <div>FAT: <strong>SMOKED BEEF TALLOW</strong></div>
+          <div>BREAD: <strong>HOKKAIDO BRIOCHE</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <div>© 2026 KRUNCHBIGMOUTHS SYNDICATE. ALL RIGHTS RESERVED.</div>
+      <div class="footer-coords font-mono">LAT: 30.2672° N, LON: 97.7431° W // 4K 120FPS</div>
+    </div>
+  </footer>
+
+  <!-- Slide-out Bite Bag Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop">
+    <div class="drawer-panel">
+      
+      <div class="drawer-header">
+        <div>
+          <div class="drawer-title">THE BITE BAG</div>
+          <div style="font-family: var(--font-mono); font-size: 11px; color: #71717a; text-transform: uppercase; margin-top: 2px;">
+            <span id="drawerItemCount">0</span> ITEMS SELECTED
+          </div>
+        </div>
+        <button id="btnCloseDrawer" class="btn-close-drawer">✕</button>
+      </div>
+
+            <!-- VIP Reward Threshold Progress -->
+      <div class="reward-progress-card">
+        <div class="reward-progress-header">
+          <span id="rewardProgressLabel">ADD $35.00 FOR FREE VIP NIGHT DROP &amp; STICKER PACK</span>
+          <span id="rewardProgressPercent" class="tabular-nums">0%</span>
+        </div>
+        <div class="reward-progress-track">
+          <div id="rewardProgressBar" class="reward-progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- High-Margin 1-Tap Upsell Rail -->
+      <div class="drawer-upsell-section">
+        <div class="drawer-upsell-title">⚡ PAIR WITH CHEF'S FLAT-TOP SELECTION</div>
+        <div class="drawer-upsell-rail">
+          <div class="upsell-mini-card">
+            <div>
+              <div class="upsell-mini-name">Tallow Twice-Crisp Russets</div>
+              <div class="upsell-mini-price">$5.50</div>
+            </div>
+            <button class="btn-quick-upsell" data-id="tallow-russets">+ 1-TAP</button>
+          </div>
+          <div class="upsell-mini-card">
+            <div>
+              <div class="upsell-mini-name">Neon Dragonfruit Shake</div>
+              <div class="upsell-mini-price">$8.50</div>
+            </div>
+            <button class="btn-quick-upsell" data-id="dragonfruit-shake">+ 1-TAP</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="drawerItemsList" class="drawer-items">
+        <!-- Rendered via app.js -->
+      </div>
+
+      <div class="drawer-footer">
+        <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+          <input type="text" id="inputPromo" placeholder="CODE (e.g. BIGMOUTH20)" style="flex: 1; background: #09090b; border: 1px solid var(--border-subtle); border-radius: 8px; padding: 8px 12px; font-family: var(--font-mono); font-size: 12px; color: #fff; text-transform: uppercase;">
+          <button id="btnApplyPromo" class="btn-sfx-toggle" style="background: #27272a;">APPLY</button>
+        </div>
+        <div id="promoFeedback" aria-live="polite" style="font-family: var(--font-mono); font-size: 11px; margin-bottom: 12px; display: none;"></div>
+
+        <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; color: #a1a1aa; margin-bottom: 6px;">
+          <span>SUBTOTAL:</span>
+          <span id="subtotalVal" class="tabular-nums" style="color: #fff;">$0.00</span>
+        </div>
+        <div id="discountRow" style="display: none; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; color: #a3e635; margin-bottom: 6px;">
+          <span>DISCOUNT (20%):</span>
+          <span id="discountVal" class="tabular-nums">-$0.00</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; color: #a1a1aa; margin-bottom: 12px;">
+          <span>TEXAS TAX (8.25%):</span>
+          <span id="taxVal" class="tabular-nums" style="color: #fff;">$0.00</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: 900; color: #fff; margin-bottom: 20px; border-top: 1px solid var(--border-subtle); padding-top: 12px;">
+          <span>TOTAL:</span>
+          <span id="totalVal" class="tabular-nums" style="color: #f59e0b;">$0.00</span>
+        </div>
+
+                <div class="express-checkout-container">
+          <div class="express-divider"><span>OR INSTANT EXPRESS 1-TAP</span></div>
+          <div class="express-btn-grid">
+            <button id="btnExpressApple" class="btn-express-apple">Pay Instant</button>
+            <button id="btnExpressGoogle" class="btn-express-google">G Pay Quick</button>
+          </div>
+        </div>
+
+        <button id="btnCheckout" class="btn-reactive-primary" style="width: 100%;">
+          TRANSMIT ORDER TO FLAT-TOP
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Confirmed Ticket Modal -->
+  <div id="ticketModalBackdrop" class="drawer-backdrop" style="justify-content: center; align-items: center; padding: 20px;">
+    <div class="ticket-modal-card" style="max-width: 440px; width: 100%;">
+      <div style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: #a3e635; margin-bottom: 8px;">
+        ● TRANSMITTED TO 475°F CAST IRON
+      </div>
+      <h2 id="modalTicketNum" style="font-size: 32px; font-weight: 900; margin-bottom: 12px;">ORDER #777</h2>
+      <p style="color: #a1a1aa; font-size: 13px; line-height: 1.6; margin-bottom: 24px;">
+        Your patties are pressed on the East Austin flat-top! Estimated ready time is <strong>12 to 15 minutes</strong> at the counter pickup window.
+      </p>
+
+      <button id="btnCloseModalTicket" class="btn-reactive-primary" style="width: 100%;">
+        CHOMP DONE • CLOSE TICKET
+      </button>
+    </div>
+  </div>
+
+    <!-- Sticky Bottom Quick-Order Thumb-Zone Dock -->
+  <aside id="stickyOrderBar" class="sticky-order-bar" aria-label="Active order quick checkout">
+    <div class="sticky-order-inner">
+      <div class="sticky-order-info">
+        <div class="sticky-order-badge">
+          <span class="status-dot"></span>
+          <span id="stickyFulfillmentText">AUSTIN NIGHT HUB • 12-15 MIN FLAT-TOP SEAR</span>
+        </div>
+        <div class="sticky-order-totals">
+          <span id="stickyItemCount" class="sticky-count">0 BITES</span>
+          <span class="sticky-divider">•</span>
+          <span id="stickyTotalVal" class="sticky-total tabular-nums">$0.00</span>
+        </div>
+      </div>
+      <div class="sticky-order-actions">
+        <button id="btnStickyCheckout" class="btn-sticky-order">
+          <span>REVIEW BITES &amp; CHOMP</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
